@@ -1,0 +1,19 @@
+from memory_profiler import profile
+import streamlit as st  # Import Streamlit
+
+# A simple function to load and display data
+@profile
+def load_and_display_data():
+    data = [i for i in range(10000)]  # Simulate loading data
+    st.write(f"Loaded {len(data)} items.")
+    st.write(data[:10])  # Display first 10 items
+
+# Main Streamlit function
+def main():
+    st.title("Memory Profiling Example")
+    
+    # Call the memory-profiler wrapped function
+    load_and_display_data()
+
+if __name__ == "__main__":
+    main()
